@@ -33,19 +33,26 @@
 확장 관점 | 서버 관리에 강점, 내부 서비스 증가 시 터널 관리 번거로움 가능 | 내부 서비스 증가 시 접근 통합이 쉬움
 통제/권한 | IAM 기반 사람 단위 통제 | 계정 기반 사람 단위 + 네트워크 정책 결합
 
+## 4. 최종 선택: VPN
 
-<blockquote>
-<p>주의: “취약점 없음” 같은 표현은 시점/공개 범위에 따라 달라질 수 있어 문서에서는 <strong>‘구성 단순성으로 공격/실수 표면 축소’</strong> 관점으로 서술하는 편이 안전함.</p>
-</blockquote>
+SSM도 외부에 내부를 직접 공개하지 않고 운영자 접근을 가능하게 하지만, 다음 목표 때문에 VPN 방식을 우선 채택.
+
+- 내부 서비스 증가 고려(모니터링, API 문서, 내부 관리 페이지, 내부 운영 API 등)
+- 운영 패턴을 **VPN 접속 → 내부망 접근** 으로 표준화
+- 내부 서비스가 늘어도 동일 방식으로 접근 통합 가능한 구조 필요
+- 결론: 사내망처럼 한 번에 다 접근 가능한 구조 구축 목적 부합
+
 <hr>
-<h2>6. WireGuard 선택 이유</h2>
-<ul>
-<li>내부 도구(Grafana/Swagger/SSH) 접근 목적 중심의 VPN 사용</li>
-<li>사내망 형태의 안정적 내부망 연결 확보</li>
-<li>키 기반 단순 구성(Peer/AllowedIPs) 기반 운영 표준화 용이</li>
-<li>옵션 과다로 인한 예외 규칙·설정 실수·구성 드리프트 발생 가능성 감소</li>
-<li>VPN 게이트웨이 운영 복잡도 축소 및 유지보수 비용 절감</li>
-<li>내부 서비스 증가 시 <strong>“VPN 접속 → 내부망 접근”</strong> 패턴의 일관된 확장성 확보</li>
-<li><strong>결론: 내부 도구 접근 용도에서 안정적 연결과 운영 단순화 관점의 WireGuard 채택 적합</strong></li>
-</ul>
-<!-- notionvc: 5e0274dc-a587-4877-9232-8e86e5ca7abb -->
+<h2>5. OpenVPN vs WireGuard 비교 요약</h2>
+<p>(참고: NordVPN 비교 글 기반 정리 https://nordvpn.com/ko/blog/wireguard-vs-openvpn/?srsltid=AfmBOop7jYQ3wtdUrhHJbkx6aSEm07zYFJO6BIh039IrY63J95YL-fQu)</p>
+
+<img width="1734" height="804" alt="image" src="https://github.com/user-attachments/assets/51c5f7bb-f188-49fb-9a02-b23ccd303e91" />
+
+  | WireGuard | OpenVPN
+-- | -- | --
+성능 | 경량 구조 기반 효율적 동작 경향 | 상대적으로 무거운 구성 가능
+암호화 | 고정된 현대적 암호군 중심(단순성) | 다양한 알고리즘/옵션(유연성)
+구성 난이도 | 키 기반(Peer/AllowedIPs) 중심, 구성 단순 | 옵션 다양, 구성 복잡도 증가 가능
+코드 규모 | 상대적으로 작은 편(감사/유지보수 유리) | 상대적으로 큰 편(옵션·구성 폭 넓음)
+전송 계층 | UDP 중심 | UDP/TCP 지원(환경 제약 대응 유리)
+호환성 | 일부 환경 제약 가능 | 범용 호환성 강점
