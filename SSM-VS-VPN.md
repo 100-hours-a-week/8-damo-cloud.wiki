@@ -1,4 +1,4 @@
-<h1>SSM vs VPN, 그리고 Private + VPN 선택 과정</h1>
+<h1>SSM vs VPN</h1>
 <h2>1. 배경 및 요구사항</h2>
 <p>운영 서버(Prod)·개발 서버(Dev) 및 내부 도구(예: Grafana, Swagger)는 인터넷에 직접 노출하지 않고 운영자만 접근 가능한 경로 필요.</p>
 <ul>
