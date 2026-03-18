@@ -1,4 +1,4 @@
-# Redis Sentinel 설계
+# Redis 설계
 
 세션 캐시용 Redis. Redis Sentinel + gp3 EBS 기반 HA 구성.
 
