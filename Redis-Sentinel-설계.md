@@ -61,16 +61,17 @@ Master + Replica 구성에 Sentinel이 상태를 감시. Master 장애 시 Senti
 ---
 
 ## 아키텍처
-
-```
-노드 1 (AZ-a)                노드 2 (AZ-b)
-┌────────────────────┐       ┌────────────────────┐
-│  redis-0 (Master)  │       │  redis-1 (Replica)  │
-│  sentinel-0        │       │  sentinel-1         │
-│                    │       │  sentinel-2         │
-└────────────────────┘       └────────────────────┘
-     EBS (gp3) 1Gi                EBS (gp3) 1Gi
-```
+- Node 1 (Availability Zone: AZ-a)
+  - Pods:
+    - redis-0 (Master)
+    - sentinel-0
+  - Storage: * EBS (gp3) 1Gi
+- Node 2 (Availability Zone: AZ-b)
+  - Pods:
+    - redis-1 (Replica)
+    - sentinel-1
+    - sentinel-2
+  - Storage: * EBS (gp3) 1Gi
 
 **sentinel 배치 의도:**
 - 노드 1(Master)에 sentinel 1개, 노드 2(Replica)에 sentinel 2개
